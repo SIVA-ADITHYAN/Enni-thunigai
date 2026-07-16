@@ -1,4 +1,5 @@
 import { FadeIn, StaggerContainer, StaggerItem, TiltCard } from "../animations"
+import SectionLabel from './ui/SectionLabel'
 
 const testimonials = [
   {
@@ -69,18 +70,7 @@ export default function Testimonials() {
       <div className="max-w-6xl mx-auto px-6 py-20 lg:py-28">
         {/* Section label */}
         <FadeIn direction="left" delay={0}>
-          <div className="flex items-center gap-3 mb-6">
-            <span
-              className="inline-block w-8 h-[3px] rounded-full"
-              style={{ background: "#C21818" }}
-            />
-            <span
-              className="text-xs font-bold tracking-[0.18em] uppercase"
-              style={{ color: "#C21818" }}
-            >
-              Student Voices
-            </span>
-          </div>
+          <SectionLabel text="Student Voices" />
         </FadeIn>
 
         {/* Headline */}
@@ -107,14 +97,14 @@ export default function Testimonials() {
         <FadeIn direction="up" delay={0.3}>
           <div
             className="rounded-2xl px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6"
-            style={{ background: "#8B0000" }}
+            style={{ background: "linear-gradient(135deg, #C21818 0%, #991212 60%, #7a0e0e 100%)" }}
           >
             <p className="text-white font-heading font-bold text-xl sm:text-2xl tracking-tight text-center sm:text-left">
               Your story could be next.
             </p>
             <a
               href="#contact"
-              className="shrink-0 inline-block bg-white text-[#8B0000] font-bold text-sm tracking-wide px-8 py-3 rounded-xl transition-all duration-200 hover:bg-gray-100 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#8B0000]"
+              className="shrink-0 inline-block bg-white text-primary-dark font-bold text-sm tracking-wide px-8 py-3 rounded-xl transition-all duration-200 hover:bg-gray-100 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#991212]"
             >
               Book a Session
             </a>

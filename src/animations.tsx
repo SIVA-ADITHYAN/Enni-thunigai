@@ -31,13 +31,16 @@ export function FadeIn({ children, direction = 'up', delay = 0, duration = 0.7, 
   )
 }
 
-export function SplitText({ text, className = '', delay = 0 }: { text:string; className?:string; delay?:number }) {
+export function SplitText({ text, className = '', delay = 0, as = 'div' }: {
+  text:string; className?:string; delay?:number; as?: 'div'|'h1'|'h2'|'h3'|'p'
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once:true, margin:'-60px' })
   const reduced = useReducedMotion()
-  if (reduced) return <div ref={ref} className={className}>{text}</div>
+  const Tag = as as any
+  if (reduced) return <Tag ref={ref} className={className}>{text}</Tag>
   return (
-    <div ref={ref} className={className} aria-label={text}>
+    <Tag ref={ref} className={className} aria-label={text}>
       {text.split(' ').map((w,wi) => (
         <span key={wi} className="inline-block whitespace-nowrap mr-[0.3em]">
           {w.split('').map((c,ci) => (
@@ -51,7 +54,7 @@ export function SplitText({ text, className = '', delay = 0 }: { text:string; cl
           ))}
         </span>
       ))}
-    </div>
+    </Tag>
   )
 }
 
@@ -127,14 +130,15 @@ export function TiltCard({ children, className='', strength=8 }: { children:Reac
   )
 }
 
-export function Marquee({ children, speed='normal', className='' }: {
-  children:ReactNode; speed?:'slow'|'normal'|'fast'; className?:string
+export function Marquee({ children, speed='normal', duration, className='' }: {
+  children:ReactNode; speed?:'slow'|'normal'|'fast'; duration?:number; className?:string
 }) {
   const reduced = useReducedMotion()
   const cls = reduced ? '' : speed==='slow' ? 'animate-marquee-left-slow' : 'animate-marquee-left'
+  const style = !reduced && duration ? { animationDuration: `${duration}s` } : undefined
   return (
     <div className={`flex overflow-hidden ${className}`}>
-      <div className={`flex shrink-0 gap-0 ${cls}`}>{children}{!reduced && children}</div>
+      <div className={`flex shrink-0 gap-0 ${cls}`} style={style}>{children}{!reduced && children}</div>
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { FadeIn, SplitText, Counter, LineReveal } from '../animations'
+import SectionLabel from './ui/SectionLabel'
 
 const stats = [
   { value: 10, suffix: '+', label: 'Years Experience' },
@@ -41,18 +42,8 @@ export default function About() {
       <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20 py-24 lg:py-32">
 
         {/* Section label */}
-        <FadeIn direction="left" delay={0} className="flex items-center gap-3 mb-10">
-          <span
-            className="block w-8 h-[2px] shrink-0"
-            style={{ backgroundColor: '#C21818' }}
-            aria-hidden="true"
-          />
-          <span
-            className="font-mono text-xs tracking-[0.22em] uppercase font-semibold"
-            style={{ color: '#C21818' }}
-          >
-            Our Story
-          </span>
+        <FadeIn direction="left" delay={0}>
+          <SectionLabel text="Our Story" />
         </FadeIn>
 
         {/* Headline */}
@@ -88,11 +79,11 @@ export default function About() {
                   <br />
                   எண்ணுவம் என்பது இழுக்கு
                 </p>
-                <footer className="text-sm text-gray-400 font-sans leading-relaxed tracking-wide">
+                <footer className="text-sm text-gray-600 font-sans leading-relaxed tracking-wide">
                   <cite style={{ fontStyle: 'normal' }}>
                     — Thirukkural · Kural 467
                   </cite>
-                  <p className="mt-1 text-gray-400">
+                  <p className="mt-1 text-gray-600">
                     "Think, then dare. To think after daring is a disgrace."
                   </p>
                 </footer>
@@ -120,7 +111,7 @@ export default function About() {
                   <a
                     key={chip.href}
                     href={chip.href}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gray-200 bg-gray-50 hover:bg-red-50 hover:border-red-200 hover:text-red-700 text-gray-600 text-sm font-medium transition-colors duration-200 group"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gray-200 bg-gray-50 hover:bg-red-50 hover:border-red-200 hover:text-red-700 text-gray-600 text-sm font-medium transition-colors duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
                   >
                     <span
                       className="text-gray-400 group-hover:text-red-500 transition-colors duration-200"

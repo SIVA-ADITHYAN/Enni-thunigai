@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Menu, X } from 'lucide-react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { ScrollProgress } from '../animations'
 
 const NAV_LINKS = [
@@ -20,6 +21,8 @@ export default function Navbar() {
   const [scrolled, setScrolled]       = useState(false)
   const [mobileOpen, setMobileOpen]   = useState(false)
   const prefersReduced                = useReducedMotion()
+  const location                      = useLocation()
+  const navigate                      = useNavigate()
 
   const onScroll = useCallback(() => setScrolled(window.scrollY > 50), [])
 
@@ -35,7 +38,11 @@ export default function Navbar() {
   }, [mobileOpen])
 
   const handleNav = (href: string) => {
-    scrollTo(href)
+    if (location.pathname === '/') {
+      scrollTo(href)
+    } else {
+      navigate({ pathname: '/', hash: href })
+    }
     setMobileOpen(false)
   }
 

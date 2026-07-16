@@ -1,56 +1,6 @@
-import { Compass, BarChart2, Users, FileText, Mic, Briefcase } from 'lucide-react'
 import { FadeIn, StaggerContainer, StaggerItem, TiltCard } from '../animations'
-
-const services = [
-  {
-    day: 'DAY 1',
-    title: 'Career Guidance',
-    description:
-      'Personalised direction to identify the right career path aligned with your strengths.',
-    Icon: Compass,
-  },
-  {
-    day: 'DAY 1',
-    title: 'Market Reality',
-    description:
-      'Honest look at in-demand skills, hiring trends, and what employers want now.',
-    Icon: BarChart2,
-  },
-  {
-    day: 'DAY 3',
-    title: 'Expert Connects',
-    description:
-      'Live sessions with senior professionals and industry leaders.',
-    Icon: Users,
-  },
-  {
-    day: 'DAY 2',
-    title: 'Profile Building with AI',
-    description:
-      'Standout resume, LinkedIn, and job portal strategies using AI tools.',
-    Icon: FileText,
-  },
-  {
-    day: 'DAY 2',
-    title: 'Interview Strategies',
-    description:
-      'Proven techniques to walk into any interview with composure.',
-    Icon: Mic,
-  },
-  {
-    day: 'DAY 2',
-    title: 'Job Openings',
-    description:
-      'Curated jobs shared bi-weekly directly with the community.',
-    Icon: Briefcase,
-  },
-]
-
-const dayColors: Record<string, string> = {
-  'DAY 1': 'bg-red-50 text-red-600 border-red-200',
-  'DAY 2': 'bg-orange-50 text-orange-600 border-orange-200',
-  'DAY 3': 'bg-rose-50 text-rose-700 border-rose-200',
-}
+import SectionLabel from './ui/SectionLabel'
+import { services, dayColors } from '../data/services'
 
 export default function Services() {
   return (
@@ -62,12 +12,7 @@ export default function Services() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section label */}
         <FadeIn direction="left">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="block w-8 h-[3px] rounded-full bg-red-600" />
-            <span className="text-xs font-semibold tracking-[0.18em] uppercase text-red-600">
-              APOP SERVICES
-            </span>
-          </div>
+          <SectionLabel text="APOP Services" />
         </FadeIn>
 
         {/* Headline */}

@@ -1,4 +1,6 @@
 import { FadeIn, StaggerContainer, StaggerItem } from '../animations'
+import SectionLabel from './ui/SectionLabel'
+import Button from './ui/Button'
 
 const rows = [
   {
@@ -140,44 +142,14 @@ export default function WhyUs() {
       >
         {/* Section label */}
         <FadeIn direction="up" delay={0}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
-              marginBottom: '28px',
-            }}
-          >
-            <span
-              style={{
-                display: 'inline-block',
-                width: '36px',
-                height: '2px',
-                background: '#C21818',
-                borderRadius: '2px',
-                flexShrink: 0,
-              }}
-            />
-            <span
-              style={{
-                fontFamily: "'Courier New', Courier, monospace",
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                letterSpacing: '0.22em',
-                color: '#C21818',
-                textTransform: 'uppercase',
-              }}
-            >
-              The APOP Difference
-            </span>
-          </div>
+          <SectionLabel text="The APOP Difference" className="mb-7" />
         </FadeIn>
 
         {/* Headline */}
         <FadeIn direction="up" delay={0.1}>
           <h2
             style={{
-              fontFamily: "'Georgia', 'Times New Roman', serif",
+              fontFamily: 'var(--font-display)',
               fontSize: 'clamp(1.75rem, 3.8vw, 3rem)',
               fontWeight: 800,
               color: '#FFFFFF',
@@ -231,7 +203,7 @@ export default function WhyUs() {
               >
                 <span
                   style={{
-                    fontFamily: "'Courier New', Courier, monospace",
+                    fontFamily: 'var(--font-mono)',
                     fontSize: '0.68rem',
                     fontWeight: 700,
                     letterSpacing: '0.18em',
@@ -255,7 +227,7 @@ export default function WhyUs() {
               >
                 <span
                   style={{
-                    fontFamily: "'Courier New', Courier, monospace",
+                    fontFamily: 'var(--font-mono)',
                     fontSize: '0.68rem',
                     fontWeight: 700,
                     letterSpacing: '0.18em',
@@ -271,7 +243,7 @@ export default function WhyUs() {
               <div
                 style={{
                   padding: '18px 24px',
-                  background: 'rgba(139,10,10,0.85)',
+                  background: 'rgba(160,18,18,0.85)',
                   borderBottom: '1px solid rgba(194,24,24,0.3)',
                   textAlign: 'center',
                   position: 'relative',
@@ -279,7 +251,7 @@ export default function WhyUs() {
               >
                 <span
                   style={{
-                    fontFamily: "'Courier New', Courier, monospace",
+                    fontFamily: 'var(--font-mono)',
                     fontSize: '0.68rem',
                     fontWeight: 800,
                     letterSpacing: '0.22em',
@@ -299,8 +271,8 @@ export default function WhyUs() {
                 const featureBg = isEven ? '#0D0F1A' : '#111420'
                 const othersBg = isEven ? '#0D0F1A' : '#111420'
                 const apopBg = isEven
-                  ? 'rgba(120,8,8,0.45)'
-                  : 'rgba(104,6,6,0.38)'
+                  ? 'rgba(160,18,18,0.45)'
+                  : 'rgba(160,18,18,0.38)'
 
                 return (
                   <StaggerItem key={row.feature}>
@@ -352,7 +324,7 @@ export default function WhyUs() {
                         <span
                           style={{
                             fontSize: '0.875rem',
-                            color: 'rgba(255,255,255,0.28)',
+                            color: 'rgba(255,255,255,0.65)',
                             textAlign: 'center',
                             lineHeight: 1.4,
                           }}
@@ -402,38 +374,7 @@ export default function WhyUs() {
               justifyContent: 'center',
             }}
           >
-            <a
-              href="#contact"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '10px',
-                padding: '18px 48px',
-                background: 'linear-gradient(135deg, #C21818 0%, #a31212 100%)',
-                color: '#FFFFFF',
-                fontWeight: 700,
-                fontSize: '1.05rem',
-                letterSpacing: '0.04em',
-                borderRadius: '999px',
-                textDecoration: 'none',
-                boxShadow:
-                  '0 4px 32px rgba(194,24,24,0.45), 0 1px 0 rgba(255,255,255,0.08) inset',
-                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                border: '1px solid rgba(255,255,255,0.1)',
-              }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget as HTMLAnchorElement
-                el.style.transform = 'translateY(-2px) scale(1.03)'
-                el.style.boxShadow =
-                  '0 8px 40px rgba(194,24,24,0.6), 0 1px 0 rgba(255,255,255,0.1) inset'
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget as HTMLAnchorElement
-                el.style.transform = 'translateY(0) scale(1)'
-                el.style.boxShadow =
-                  '0 4px 32px rgba(194,24,24,0.45), 0 1px 0 rgba(255,255,255,0.08) inset'
-              }}
-            >
+            <Button href="#contact" variant="filled-red" size="lg">
               Join APOP Today
               <svg
                 width="18"
@@ -451,7 +392,7 @@ export default function WhyUs() {
                   strokeLinejoin="round"
                 />
               </svg>
-            </a>
+            </Button>
           </div>
         </FadeIn>
       </div>

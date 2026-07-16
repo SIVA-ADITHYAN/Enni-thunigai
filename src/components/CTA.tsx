@@ -1,4 +1,5 @@
 import { FadeIn, StaggerContainer, StaggerItem } from "../animations"
+import Button from './ui/Button'
 
 export default function CTA() {
   return (
@@ -25,24 +26,16 @@ export default function CTA() {
       {/* Pulsing glow orb behind headline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2"
+        className="pointer-events-none absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 animate-pulse-glow"
         style={{
           width: "520px",
           height: "520px",
           borderRadius: "50%",
           background:
             "radial-gradient(circle, rgba(255,255,255,0.13) 0%, rgba(255,100,100,0.07) 50%, transparent 75%)",
-          animation: "ctaGlowPulse 3.2s ease-in-out infinite",
           filter: "blur(2px)",
         }}
       />
-
-      <style>{`
-        @keyframes ctaGlowPulse {
-          0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
-          50%       { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
-        }
-      `}</style>
 
       <div className="relative z-10 mx-auto max-w-4xl px-6 py-24 text-center">
         {/* Headline */}
@@ -87,67 +80,14 @@ export default function CTA() {
             style={{ marginBottom: "3rem" }}
           >
             {/* Primary button */}
-            <a
-              href="#apop"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: "0.875rem 2.25rem",
-                borderRadius: "9999px",
-                fontSize: "1.05rem",
-                fontWeight: 700,
-                background: "#ffffff",
-                color: "#C21818",
-                border: "2px solid #ffffff",
-                textDecoration: "none",
-                letterSpacing: "0.01em",
-                boxShadow: "0 6px 28px rgba(0,0,0,0.18)",
-                transition: "transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)"
-                ;(e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 10px 36px rgba(0,0,0,0.26)"
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(0)"
-                ;(e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 6px 28px rgba(0,0,0,0.18)"
-              }}
-            >
+            <Button href="#pricing" variant="filled-white" size="lg">
               Book Your APOP Session
-            </a>
+            </Button>
 
             {/* Secondary button */}
-            <a
-              href="#contact-form"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: "0.875rem 2.25rem",
-                borderRadius: "9999px",
-                fontSize: "1.05rem",
-                fontWeight: 700,
-                background: "transparent",
-                color: "#ffffff",
-                border: "2px solid rgba(255,255,255,0.85)",
-                textDecoration: "none",
-                letterSpacing: "0.01em",
-                transition: "transform 0.18s ease, background 0.18s ease, border-color 0.18s ease",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)"
-                ;(e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.1)"
-                ;(e.currentTarget as HTMLAnchorElement).style.borderColor = "#ffffff"
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(0)"
-                ;(e.currentTarget as HTMLAnchorElement).style.background = "transparent"
-                ;(e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.85)"
-              }}
-            >
+            <Button to="/contact" variant="outline-white" size="lg">
               Talk to Us First
-            </a>
+            </Button>
           </div>
         </FadeIn>
 

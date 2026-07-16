@@ -1,5 +1,8 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { FadeIn, StaggerContainer, StaggerItem, TiltCard } from '../animations'
+import { streams } from '../data/streams'
+import { plans, type PricingPlan } from '../data/pricing'
 
 const CHECK = (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -15,18 +18,7 @@ const CHECK_WHITE = (
   </svg>
 )
 
-interface PricingCardProps {
-  title: string
-  price: string
-  sessions: string
-  savings?: string
-  badge?: string
-  features: string[]
-  featured?: boolean
-  premiumBorder?: boolean
-}
-
-function PricingCard({ title, price, sessions, savings, badge, features, featured = false, premiumBorder = false }: PricingCardProps) {
+function PricingCard({ slug, title, price, sessions, savings, badge, features, featured = false, premiumBorder = false }: PricingPlan) {
   const baseCard = (
     <div
       className="relative flex flex-col h-full rounded-2xl overflow-hidden"
@@ -150,9 +142,9 @@ function PricingCard({ title, price, sessions, savings, badge, features, feature
       </ul>
 
       {/* CTA */}
-      <button
-        type="button"
-        className="w-full font-bold text-sm rounded-xl py-3 transition-all duration-200"
+      <Link
+        to={`/contact?plan=${slug}`}
+        className="block w-full text-center font-bold text-sm rounded-xl py-3 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
         style={{
           background: featured ? '#ffffff' : 'transparent',
           color: featured ? '#C21818' : '#ffffff',
@@ -182,61 +174,12 @@ function PricingCard({ title, price, sessions, savings, badge, features, feature
         }}
       >
         Get Started
-      </button>
+      </Link>
     </div>
   )
 
   return baseCard
 }
-
-const plans: PricingCardProps[] = [
-  {
-    title: 'Single Session',
-    price: '₹199',
-    sessions: '1 Service',
-    features: [
-      'Choose any 1 APOP service',
-      'One-to-one support session',
-      'Personalised feedback',
-      'Basic resource materials',
-      'Email follow-up summary',
-    ],
-  },
-  {
-    title: 'Essential Bundle',
-    price: '₹499',
-    sessions: '3 Services',
-    savings: 'Saves ₹98 vs individual sessions',
-    badge: 'MOST POPULAR',
-    features: [
-      'Any 3 APOP services of choice',
-      'Priority scheduling',
-      'Detailed written feedback',
-      'Curated study resources',
-      'WhatsApp support (48 hrs)',
-      'Progress tracking sheet',
-    ],
-    featured: true,
-  },
-  {
-    title: 'Full APOP Suite',
-    price: '₹999',
-    sessions: 'All 6 Services',
-    savings: 'Saves ₹195 vs individual sessions',
-    features: [
-      'Complete 3-day program',
-      'All 6 APOP services included',
-      'Dedicated mentor assignment',
-      'Full resource library access',
-      'WhatsApp support (7 days)',
-      'Certificate of completion',
-      'Batch scheduling flexibility',
-    ],
-    premiumBorder: true,
-  },
-]
-
-const streams = ['BE / BTech', 'BCA / MCA', 'BCom / MCom', 'BSc / MSc', 'BA / MA', 'BBA / MBA', 'BSW / MSW']
 
 export default function Pricing() {
   return (
@@ -316,7 +259,7 @@ export default function Pricing() {
         {/* Cards */}
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch mb-12" stagger={0.12} delay={0.1}>
           {plans.map((plan) => (
-            <StaggerItem key={plan.title}>
+            <StaggerItem key={plan.slug}>
               {plan.featured ? (
                 /* Featured card: pulsing glow + slight scale */
                 <div style={{ position: 'relative' }}>

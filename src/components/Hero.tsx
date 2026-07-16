@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 import { FadeIn } from '../animations'
+import SectionLabel from './ui/SectionLabel'
+import Button from './ui/Button'
 
 // ─── SVG Icons ───────────────────────────────────────────────────────────────
 
@@ -362,37 +364,7 @@ export default function Hero() {
 
           {/* Section label */}
           <FadeIn direction="up" delay={0.1}>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.65rem',
-                marginBottom: '2rem',
-              }}
-            >
-              <span
-                style={{
-                  display: 'block',
-                  width: '2rem',
-                  height: '1.5px',
-                  background: '#C21818',
-                  borderRadius: '9999px',
-                  flexShrink: 0,
-                }}
-              />
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.7rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.22em',
-                  textTransform: 'uppercase',
-                  color: '#C21818',
-                }}
-              >
-                Career Counselling
-              </span>
-            </div>
+            <SectionLabel text="Career Counselling" className="mb-8" />
           </FadeIn>
 
           {/* Headline block */}
@@ -511,77 +483,16 @@ export default function Hero() {
               }}
             >
               {/* Primary CTA */}
-              <motion.a
-                href="#pricing"
-                whileHover={{ scale: 1.025 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.18 }}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.55rem',
-                  background: '#C21818',
-                  color: '#ffffff',
-                  fontWeight: 700,
-                  fontSize: 'clamp(0.9rem, 1.2vw, 1rem)',
-                  letterSpacing: '-0.01em',
-                  padding: '0.9rem 2rem',
-                  borderRadius: '999px',
-                  boxShadow: '0 4px 24px rgba(194,24,24,0.35), 0 1px 4px rgba(194,24,24,0.2)',
-                  textDecoration: 'none',
-                  cursor: 'pointer',
-                  border: 'none',
-                  transition: 'box-shadow 0.25s ease',
-                }}
-                onMouseEnter={e => {
-                  ;(e.currentTarget as HTMLAnchorElement).style.boxShadow =
-                    '0 6px 32px rgba(194,24,24,0.5), 0 2px 8px rgba(194,24,24,0.3)'
-                  ;(e.currentTarget as HTMLAnchorElement).style.background = '#D92020'
-                }}
-                onMouseLeave={e => {
-                  ;(e.currentTarget as HTMLAnchorElement).style.boxShadow =
-                    '0 4px 24px rgba(194,24,24,0.35), 0 1px 4px rgba(194,24,24,0.2)'
-                  ;(e.currentTarget as HTMLAnchorElement).style.background = '#C21818'
-                }}
-              >
+              <Button href="#pricing" variant="filled-red" size="lg">
                 <CalendarIcon />
                 Book Your Session — ₹499
-              </motion.a>
+              </Button>
 
               {/* Secondary CTA */}
-              <motion.a
-                href="#programs"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.18 }}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  background: 'transparent',
-                  color: '#141720',
-                  fontWeight: 600,
-                  fontSize: 'clamp(0.88rem, 1.1vw, 0.95rem)',
-                  letterSpacing: '-0.01em',
-                  padding: '0.88rem 1.75rem',
-                  borderRadius: '999px',
-                  border: '1.5px solid rgba(20,23,32,0.2)',
-                  textDecoration: 'none',
-                  cursor: 'pointer',
-                  transition: 'border-color 0.2s ease, color 0.2s ease',
-                }}
-                onMouseEnter={e => {
-                  ;(e.currentTarget as HTMLAnchorElement).style.borderColor = '#C21818'
-                  ;(e.currentTarget as HTMLAnchorElement).style.color = '#C21818'
-                }}
-                onMouseLeave={e => {
-                  ;(e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(20,23,32,0.2)'
-                  ;(e.currentTarget as HTMLAnchorElement).style.color = '#141720'
-                }}
-              >
+              <Button href="#services" variant="outline-dark" size="md">
                 View Programs
                 <ChevronRightIcon />
-              </motion.a>
+              </Button>
             </div>
           </FadeIn>
 
@@ -643,6 +554,7 @@ export default function Hero() {
       <motion.a
         href="#about"
         aria-label="Scroll down"
+        className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4, duration: 0.6 }}

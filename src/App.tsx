@@ -1,31 +1,26 @@
+import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import MarqueeBand from "./components/MarqueeBand";
-import About from "./components/About";
-import Benefits from "./components/Benefits";
-import Services from "./components/Services";
-import WhyUs from "./components/WhyUs";
-import Schedule from "./components/Schedule";
-import Pricing from "./components/Pricing";
-import Testimonials from "./components/Testimonials";
-import CTA from "./components/CTA";
 import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import AboutPage from "./pages/AboutPage";
+import ProgramsPage from "./pages/ProgramsPage";
+import ContactPage from "./pages/ContactPage";
+import NotFound from "./pages/NotFound";
+import useScrollToTop from "./hooks/useScrollToTop";
 
 function App() {
+  useScrollToTop();
+
   return (
     <div>
       <Navbar />
-      <Hero />
-      <MarqueeBand />
-      <About />
-      <Benefits />
-      <MarqueeBand />
-      <Services />
-      <WhyUs />
-      <Schedule />
-      <Pricing />
-      <Testimonials />
-      <CTA />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/programs" element={<ProgramsPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
       <Footer />
     </div>
   );

@@ -1,12 +1,14 @@
 "use client";
 
 import React from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 interface FooterLink {
   label: string;
   href: string;
+  route?: string;
 }
 
 // ─── Data ────────────────────────────────────────────────────────────────────
@@ -14,22 +16,23 @@ interface FooterLink {
 const quickLinks: FooterLink[] = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Programs", href: "#programs" },
+  { label: "Programs", href: "#services" },
   { label: "Schedule", href: "#schedule" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "#contact", route: "/contact" },
 ];
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
 
-function AnimatedLink({ href, children }: { href: string; children: React.ReactNode }) {
+function AnimatedLink({ href, onClick, children }: { href: string; onClick: (e: React.MouseEvent) => void; children: React.ReactNode }) {
   return (
     <a
       href={href}
-      className="footer-link relative inline-block cursor-pointer text-white/60 transition-colors duration-200 hover:text-white/90"
+      onClick={onClick}
+      className="footer-link relative inline-block cursor-pointer text-white/60 transition-colors duration-200 hover:text-white/90 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0C14]"
     >
       {children}
-      <span className="footer-underline absolute bottom-0 left-0 h-[1.5px] w-0 bg-[#E63946] transition-all duration-300" />
+      <span className="footer-underline absolute bottom-0 left-0 h-[1.5px] w-0 bg-primary transition-all duration-300" />
     </a>
   );
 }
@@ -37,6 +40,18 @@ function AnimatedLink({ href, children }: { href: string; children: React.ReactN
 // ─── Component ───────────────────────────────────────────────────────────────
 
 export default function Footer() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleAnchorClick = (href: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (location.pathname === "/") {
+      document.getElementById(href.replace("#", ""))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      navigate({ pathname: "/", hash: href });
+    }
+  };
+
   return (
     <>
       {/* Hover underline animation styles — scoped via className convention */}
@@ -67,7 +82,7 @@ export default function Footer() {
             </span>
             <span
               className="text-sm font-semibold uppercase tracking-[0.25em]"
-              style={{ color: "#E63946" }}
+              style={{ color: "#C21818" }}
             >
               Dream · Dare · Do
             </span>
@@ -84,7 +99,7 @@ export default function Footer() {
                 </p>
                 <p
                   className="mt-0.5 text-xs font-semibold uppercase tracking-widest"
-                  style={{ color: "#E63946" }}
+                  style={{ color: "#C21818" }}
                 >
                   Dream · Dare · Do
                 </p>
@@ -110,10 +125,10 @@ export default function Footer() {
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                   <a
-                    href="tel:+919876543210"
-                    className="hover:text-white/90 transition-colors duration-200 cursor-pointer"
+                    href="tel:+919042909089"
+                    className="hover:text-white/90 transition-colors duration-200 cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0C14]"
                   >
-                    +91 98765 43210
+                    +91 90429 09089
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
@@ -133,10 +148,10 @@ export default function Footer() {
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                   </svg>
                   <a
-                    href="mailto:hello@ennithuniga.com"
-                    className="hover:text-white/90 transition-colors duration-200 cursor-pointer break-all"
+                    href="mailto:williamjoshua@ennithuniga.com"
+                    className="hover:text-white/90 transition-colors duration-200 cursor-pointer break-all rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0C14]"
                   >
-                    hello@ennithuniga.com
+                    williamjoshua@ennithuniga.com
                   </a>
                 </li>
               </ul>
@@ -148,11 +163,23 @@ export default function Footer() {
                 Quick Links
               </h3>
               <ul className="flex flex-col gap-3 text-sm">
-                {quickLinks.map((link) => (
-                  <li key={link.href}>
-                    <AnimatedLink href={link.href}>{link.label}</AnimatedLink>
-                  </li>
-                ))}
+                {quickLinks.map((link) =>
+                  link.route ? (
+                    <li key={link.href}>
+                      <Link
+                        to={link.route}
+                        className="footer-link relative inline-block cursor-pointer text-white/60 transition-colors duration-200 hover:text-white/90 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0C14]"
+                      >
+                        {link.label}
+                        <span className="footer-underline absolute bottom-0 left-0 h-[1.5px] w-0 bg-primary transition-all duration-300" />
+                      </Link>
+                    </li>
+                  ) : (
+                    <li key={link.href}>
+                      <AnimatedLink href={link.href} onClick={handleAnchorClick(link.href)}>{link.label}</AnimatedLink>
+                    </li>
+                  )
+                )}
               </ul>
             </div>
 
@@ -175,12 +202,13 @@ export default function Footer() {
                 your potential.
               </p>
               <a
-                href="#programs"
-                className="footer-link relative mt-1 inline-block w-fit cursor-pointer text-sm font-medium text-white/90"
-                style={{ color: "#E63946" }}
+                href="#services"
+                onClick={handleAnchorClick("#services")}
+                className="footer-link relative mt-1 inline-block w-fit cursor-pointer text-sm font-medium text-white/90 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0C14]"
+                style={{ color: "#C21818" }}
               >
                 Learn about APOP
-                <span className="footer-underline absolute bottom-0 left-0 h-[1.5px] w-0 bg-[#E63946] transition-all duration-300" />
+                <span className="footer-underline absolute bottom-0 left-0 h-[1.5px] w-0 bg-primary transition-all duration-300" />
               </a>
             </div>
           </div>

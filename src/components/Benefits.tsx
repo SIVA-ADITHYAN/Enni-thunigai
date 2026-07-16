@@ -1,5 +1,6 @@
 import { Target, Eye, Grid, Zap, Crosshair } from 'lucide-react'
 import { FadeIn, StaggerContainer, StaggerItem, TiltCard } from '../animations'
+import SectionLabel from './ui/SectionLabel'
 
 const pillars = [
   {
@@ -49,18 +50,7 @@ export default function Benefits() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section label */}
         <FadeIn direction="left" delay={0}>
-          <div className="flex items-center gap-3 mb-6">
-            <span
-              className="block w-8 h-[2px] rounded-full"
-              style={{ background: '#C21818' }}
-            />
-            <span
-              className="text-xs font-semibold tracking-widest uppercase"
-              style={{ color: '#C21818' }}
-            >
-              Focus &amp; Benefits
-            </span>
-          </div>
+          <SectionLabel text="Focus & Benefits" />
         </FadeIn>
 
         {/* Main headline */}
